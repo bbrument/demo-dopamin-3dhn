@@ -122,14 +122,18 @@ archive_meshroom/
 
 1. Lancez Meshroom. Windows : double-cliquez sur **`meshroom.bat`**, ou sur le raccourci **Meshroom 3DHN** du Bureau.
    Linux : `./meshroom.sh`.
-2. **File > Open Template**, puis choisissez un fichier du dossier `templates/` :
-   - `nenuscanner_led_getter.mgt` : stéréophotométrie calibrée (LED-getter, Linux seulement) ;
-   - `nenuscanner_lino_unips.mgt` : stéréophotométrie par apprentissage (LINO-UniPS).
+2. **File > Open Template**, puis choisissez un fichier du dossier `templates/`. Le template du Nenuscanner
+   existe en deux variantes, selon la méthode de stéréophotométrie :
+   - `nenuscan_led_getter.mgt` : stéréophotométrie calibrée (LED-getter, Linux seulement) ;
+   - `nenuscan_lino_unips.mgt` : stéréophotométrie par apprentissage (LINO-UniPS).
 
    Les deux détectent l'objet (SAM 3) et les marqueurs AprilTag 16h5 posés sur le plateau, et calculent les
-   positions de l'appareil sur les photos « toutes LED ». Si vous avez aussi des photos classiques de l'objet (dossier `MV/` à côté de `PS/`), prenez
-   `nenuscanner_mv_led_getter.mgt` ou `nenuscanner_mv_lino_unips.mgt`. Pour essayer la détection de gravures
-   (`mrEngravingSeg`) : `nenuscanner_lino_unips_engraving.mgt`.
+   positions de l'appareil sur les photos « toutes LED ».
+
+   Deux autres templates, pour aller plus loin :
+   - `nenuscan_mv_led_getter.mgt` : si vous avez aussi des photos classiques de l'objet (dossier `MV/` à côté de
+     `PS/`), elles servent à calculer les positions de l'appareil et le mesh d'initialisation ;
+   - `nenuscan_lino_unips_engraving.mgt` : ajoute la détection de gravures (`mrEngravingSeg`).
 
    Dans le graphe, chaque couleur est une partie du calcul : gris pour l'entrée et les masques, bleu pour les
    positions de l'appareil, prune pour le mesh d'initialisation (LED-getter seulement), vert pour la
