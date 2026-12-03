@@ -3386,7 +3386,7 @@
                 0
             ],
             "inputs": {
-                "input": "{IntrinsicsTransforming_2.output}",
+                "input": "{ExportImages_1.target}",
                 "imagesFolder": "{ExportImages_1.output}"
             },
             "internalInputs": {
@@ -3404,7 +3404,7 @@
                 "input": "{IntrinsicsTransforming_2.input}",
                 "target": "{IntrinsicsTransforming_2.output}",
                 "masksFolders": [
-                    "{ImageSegmentationSam3_1.output}"
+                    "{FeatureExtraction_1.masksFolder}"
                 ],
                 "outputFileType": "png"
             },
@@ -3425,7 +3425,7 @@
                 "input": "{IntrinsicsTransforming_1.input}",
                 "target": "{IntrinsicsTransforming_1.output}",
                 "masksFolders": [
-                    "{ImageSegmentationSam3_1.output}"
+                    "{FeatureExtraction_1.masksFolder}"
                 ],
                 "namingMode": "keep"
             },
@@ -3443,7 +3443,7 @@
                 0
             ],
             "inputs": {
-                "input": "{ImageProcessing_1.outSfMData}",
+                "input": "{ImageSegmentationSam3_1.input}",
                 "masksFolder": "{ImageSegmentationSam3_1.output}",
                 "describerTypes": [
                     "dspsift",
@@ -3500,7 +3500,7 @@
                 0
             ],
             "inputs": {
-                "input": "{ImageProcessing_1.outSfMData}",
+                "input": "{FeatureExtraction_1.input}",
                 "featuresFolders": [
                     "{FeatureExtraction_1.output}",
                     "{FeatureExtraction_2.output}"
@@ -3601,9 +3601,9 @@
                 320
             ],
             "inputs": {
-                "inputSfm": "{ConvertSfMFormat_1.output}",
+                "inputSfm": "{LedGetterLights_1.inputSfm}",
                 "downscale": 2,
-                "inputMesh": "{MeshFiltering_1.outputMesh}",
+                "inputMesh": "{LedGetterLights_1.inputMesh}",
                 "inputLights": "{LedGetterLights_1.outputFolder}",
                 "excludePoseReferenceImage": true,
                 "poseReferencePattern": "all_leds",
@@ -3698,7 +3698,7 @@
                 320
             ],
             "inputs": {
-                "input": "{CameraInit_1.output}",
+                "input": "{SfMFilter_1.inputFile}",
                 "reference": "{StructureFromMotion_1.output}",
                 "transferLandmarks": false
             },
@@ -3739,7 +3739,7 @@
                 320
             ],
             "inputs": {
-                "input": "{RNbNeuS2_1.outputAlbedoSfm}",
+                "input": "{MeshRemoveUnseenFaces_1.input}",
                 "imagesFolder": "{RNbNeuS2_1.outputAlbedoFolder}",
                 "inputMesh": "{MeshRemoveUnseenFaces_1.outputMesh}",
                 "textureSide": 4096,

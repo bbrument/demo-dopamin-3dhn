@@ -2372,7 +2372,7 @@
                 "input": "{IntrinsicsTransforming_1.input}",
                 "target": "{IntrinsicsTransforming_1.output}",
                 "masksFolders": [
-                    "{ImageSegmentationSam3_1.output}"
+                    "{FeatureExtraction_1.masksFolder}"
                 ],
                 "outputFileType": "png",
                 "namingMode": "keep"
@@ -2391,7 +2391,7 @@
                 0
             ],
             "inputs": {
-                "input": "{ImageProcessing_1.outSfMData}",
+                "input": "{ImageSegmentationSam3_1.input}",
                 "masksFolder": "{ImageSegmentationSam3_1.output}",
                 "describerTypes": [
                     "dspsift",
@@ -2448,7 +2448,7 @@
                 0
             ],
             "inputs": {
-                "input": "{ImageProcessing_1.outSfMData}",
+                "input": "{FeatureExtraction_1.input}",
                 "featuresFolders": [
                     "{FeatureExtraction_1.output}",
                     "{FeatureExtraction_2.output}"
@@ -2582,7 +2582,7 @@
                 0
             ],
             "inputs": {
-                "input": "{CameraInit_1.output}",
+                "input": "{SfMFilter_1.inputFile}",
                 "reference": "{StructureFromMotion_1.output}",
                 "transferLandmarks": false
             },
@@ -2623,7 +2623,7 @@
                 0
             ],
             "inputs": {
-                "input": "{RNbNeuS2_1.outputAlbedoSfm}",
+                "input": "{MeshRemoveUnseenFaces_1.input}",
                 "imagesFolder": "{RNbNeuS2_1.outputAlbedoFolder}",
                 "inputMesh": "{MeshRemoveUnseenFaces_1.outputMesh}",
                 "textureSide": 4096,
