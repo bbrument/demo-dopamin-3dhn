@@ -111,8 +111,8 @@ Un dossier `…_meshroom` apparaît à côté de l'archive.
 archive_meshroom/
 └── PS/
     ├── PS_01/                      un dossier par position de l'objet
-    │   ├── led_01.nef … led_12.nef     une photo par LED
-    │   └── ambient_all_leds.nef        toutes les LED allumées
+    │   ├── PS_01_led_01.nef … PS_01_led_12.nef     une photo par LED
+    │   └── PS_01_ambient_all_leds.nef              toutes les LED allumées
     └── PS_02/ …
 ```
 

@@ -1,8 +1,11 @@
 """Convertit une archive Nenuscanner (zip ou dossier avec descriptor.yaml) en dossier pour Meshroom.
 
 Sortie :
-    <sortie>/PS/PS_XX/led_YY.<ext>              une image par pose et par LED
-    <sortie>/PS/PS_XX/ambient_all_leds.<ext>    toutes les LED allumées : sert à retrouver les positions (SfM)
+    <sortie>/PS/PS_XX/PS_XX_led_YY.<ext>              une image par pose et par LED
+    <sortie>/PS/PS_XX/PS_XX_ambient_all_leds.<ext>    toutes les LED allumées : sert à retrouver les positions (SfM)
+
+Le numéro de pose est répété dans le nom du fichier : Meshroom exporte les images sous leur nom d'origine dans un seul
+dossier (ExportImages, namingMode « keep »), deux poses ne doivent donc jamais partager un nom de fichier.
 
 Aucune dépendance : Python 3.9+ suffit. convertir.bat / convertir.sh le lancent avec le uv fourni par Meshroom.
 Sans option de résolution, la question est posée (NEF si le script n'est pas lancé dans un terminal).
@@ -169,9 +172,9 @@ def plan(descriptor, source, use_previews):
         extension = PurePosixPath(parts[-1]).suffix.lower()
         pose, label = pose_numbers[pose_id], leds[led_id]
         if label == ALL_LEDS:
-            target = Path("PS") / f"PS_{pose:02d}" / f"ambient_all_leds{extension}"
+            target = Path("PS") / f"PS_{pose:02d}" / f"PS_{pose:02d}_ambient_all_leds{extension}"
         elif label.isdigit():
-            target = Path("PS") / f"PS_{pose:02d}" / f"led_{int(label):02d}{extension}"
+            target = Path("PS") / f"PS_{pose:02d}" / f"PS_{pose:02d}_led_{int(label):02d}{extension}"
         elif label == NO_LED:
             skipped += 1
             continue
@@ -180,7 +183,7 @@ def plan(descriptor, source, use_previews):
         copies.append((parts, target))
     if not copies:
         raise ConversionError("Aucune image à copier.")
-    if len({target for _, target in copies}) != len(copies):
+    if len({target.name for _, target in copies}) != len(copies):
         raise ConversionError("Plusieurs images produisent le même nom de destination.")
     return copies, skipped
 
