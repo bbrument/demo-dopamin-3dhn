@@ -2250,7 +2250,7 @@
                 "outputFileType": "png"
             },
             "internalInputs": {
-                "label": "ExportPsImages",
+                "label": "ExportPS",
                 "comment": "Images de stéréophotométrie sans distorsion, masquées, en EXR linéaire, lues par le nœud de PS.",
                 "color": "#4F7566"
             }
@@ -2372,7 +2372,7 @@
                 "input": "{StructureFromMotion_1.output}"
             },
             "internalInputs": {
-                "label": "UndistortPsViews",
+                "label": "UndistortPS",
                 "comment": "Caméras sans distorsion pour toutes les images de stéréophotométrie (une par LED et par pose).",
                 "color": "#4F7566"
             }

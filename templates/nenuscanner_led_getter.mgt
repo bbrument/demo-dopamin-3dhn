@@ -3409,7 +3409,7 @@
                 "outputFileType": "png"
             },
             "internalInputs": {
-                "label": "ExportMeshingImages",
+                "label": "ExportMesh",
                 "comment": "Images sans distorsion des vues du mesh d'initialisation, masquées, lues par DepthMap.",
                 "color": "#6B5B7B"
             }
@@ -3430,7 +3430,7 @@
                 "namingMode": "keep"
             },
             "internalInputs": {
-                "label": "ExportPsImages",
+                "label": "ExportPS",
                 "comment": "Images de stéréophotométrie sans distorsion, masquées, en EXR linéaire, lues par le nœud de PS.",
                 "color": "#4F7566"
             }
@@ -3552,7 +3552,7 @@
                 "input": "{SfMTransfer_1.output}"
             },
             "internalInputs": {
-                "label": "UndistortPsViews",
+                "label": "UndistortPS",
                 "comment": "Caméras sans distorsion pour toutes les images de stéréophotométrie (une par LED et par pose).",
                 "color": "#4F7566"
             }
@@ -3568,7 +3568,7 @@
                 "input": "{StructureFromMotion_1.output}"
             },
             "internalInputs": {
-                "label": "UndistortMeshingViews",
+                "label": "UndistortMesh",
                 "comment": "Caméras sans distorsion pour les vues qui servent au mesh d'initialisation (DepthMap, Meshing).",
                 "color": "#6B5B7B"
             }
@@ -3703,7 +3703,7 @@
                 "transferLandmarks": false
             },
             "internalInputs": {
-                "label": "PosesToPsViews",
+                "label": "PosesToPS",
                 "comment": "Donne à chaque image de stéréophotométrie la pose calculée par la SfM pour sa position d'objet.",
                 "color": "#4F7566"
             }
