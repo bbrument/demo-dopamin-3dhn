@@ -2341,25 +2341,31 @@
             ],
             "inputs": {
                 "groupCameraFallback": "global"
+            },
+            "internalInputs": {
+                "color": "#575963"
             }
         },
         "EngravingSeg_1": {
             "nodeType": "EngravingSeg",
             "version": "1.0",
             "position": [
-                0,
-                0
+                2640,
+                320
             ],
             "inputs": {
                 "inputSfm": "{LINOUniPS_1.outputSfmDataNormal}",
                 "maskPath": "{LINOUniPS_1.outputMaskFolder}"
+            },
+            "internalInputs": {
+                "color": "#8A5560"
             }
         },
         "ExportImages_1": {
             "nodeType": "ExportImages",
             "version": "1.1",
             "position": [
-                0,
+                2200,
                 0
             ],
             "inputs": {
@@ -2370,13 +2376,18 @@
                 ],
                 "outputFileType": "png",
                 "namingMode": "keep"
+            },
+            "internalInputs": {
+                "label": "ExportPsImages",
+                "comment": "Images de stéréophotométrie sans distorsion, masquées, en EXR linéaire, lues par le nœud de PS.",
+                "color": "#4F7566"
             }
         },
         "FeatureExtraction_1": {
             "nodeType": "FeatureExtraction",
             "version": "1.3",
             "position": [
-                0,
+                880,
                 0
             ],
             "inputs": {
@@ -2386,27 +2397,33 @@
                     "dspsift",
                     "akaze"
                 ]
+            },
+            "internalInputs": {
+                "color": "#3E5C76"
             }
         },
         "FeatureExtraction_2": {
             "nodeType": "FeatureExtraction",
             "version": "1.3",
             "position": [
-                0,
-                0
+                660,
+                320
             ],
             "inputs": {
                 "input": "{ImageProcessing_1.outSfMData}",
                 "describerTypes": [
                     "tag16h5"
                 ]
+            },
+            "internalInputs": {
+                "color": "#3E5C76"
             }
         },
         "FeatureMatching_1": {
             "nodeType": "FeatureMatching",
             "version": "2.1",
             "position": [
-                0,
+                1320,
                 0
             ],
             "inputs": {
@@ -2418,13 +2435,16 @@
                     "akaze",
                     "tag16h5"
                 ]
+            },
+            "internalInputs": {
+                "color": "#3E5C76"
             }
         },
         "ImageMatching_1": {
             "nodeType": "ImageMatching",
             "version": "2.1",
             "position": [
-                0,
+                1100,
                 0
             ],
             "inputs": {
@@ -2433,49 +2453,63 @@
                     "{FeatureExtraction_1.output}",
                     "{FeatureExtraction_2.output}"
                 ]
+            },
+            "internalInputs": {
+                "color": "#3E5C76"
             }
         },
         "ImageProcessing_1": {
             "nodeType": "ImageProcessing",
             "version": "4.1",
             "position": [
-                0,
+                440,
                 0
             ],
             "inputs": {
                 "input": "{SfMFilter_1.outputSfMData_selected}",
                 "extension": "exr"
+            },
+            "internalInputs": {
+                "color": "#575963"
             }
         },
         "ImageSegmentationSam3_1": {
             "nodeType": "ImageSegmentationSam3",
             "version": "2.0",
             "position": [
-                0,
+                660,
                 0
             ],
             "inputs": {
                 "input": "{ImageProcessing_1.outSfMData}",
                 "prompt": "statue",
                 "extensionOut": "png"
+            },
+            "internalInputs": {
+                "color": "#575963"
             }
         },
         "IntrinsicsTransforming_1": {
             "nodeType": "IntrinsicsTransforming",
             "version": "1.1",
             "position": [
-                0,
+                1980,
                 0
             ],
             "inputs": {
                 "input": "{SfMTransfer_1.output}"
+            },
+            "internalInputs": {
+                "label": "UndistortPsViews",
+                "comment": "Caméras sans distorsion pour toutes les images de stéréophotométrie (une par LED et par pose).",
+                "color": "#4F7566"
             }
         },
         "LINOUniPS_1": {
             "nodeType": "LINOUniPS",
             "version": "2.1",
             "position": [
-                0,
+                2420,
                 0
             ],
             "inputs": {
@@ -2487,25 +2521,31 @@
                 "poseReferencePattern": "all_leds",
                 "maskPoseReferenceOnly": true,
                 "keepLandmarks": false
+            },
+            "internalInputs": {
+                "color": "#4F7566"
             }
         },
         "MeshRemoveUnseenFaces_1": {
             "nodeType": "MeshRemoveUnseenFaces",
             "version": "3.0",
             "position": [
-                0,
+                2860,
                 0
             ],
             "inputs": {
                 "input": "{RNbNeuS2_1.outputAlbedoSfm}",
                 "inputMesh": "{RNbNeuS2_1.outputMesh}"
+            },
+            "internalInputs": {
+                "color": "#9A7448"
             }
         },
         "RNbNeuS2_1": {
             "nodeType": "RNbNeuS2",
             "version": "2.2",
             "position": [
-                0,
+                2640,
                 0
             ],
             "inputs": {
@@ -2514,38 +2554,49 @@
                 "inputMaskFolder": "{LINOUniPS_1.outputMaskFolder}",
                 "meshResolution": 512,
                 "scalingMode": "silhouettes"
+            },
+            "internalInputs": {
+                "color": "#9A7448"
             }
         },
         "SfMFilter_1": {
             "nodeType": "SfMFilter",
             "version": "2.0",
             "position": [
-                0,
+                220,
                 0
             ],
             "inputs": {
                 "inputFile": "{CameraInit_1.output}",
                 "expression": "contains(lower(path), \"all_leds\")"
+            },
+            "internalInputs": {
+                "color": "#575963"
             }
         },
         "SfMTransfer_1": {
             "nodeType": "SfMTransfer",
             "version": "2.2",
             "position": [
-                0,
+                1760,
                 0
             ],
             "inputs": {
                 "input": "{CameraInit_1.output}",
                 "reference": "{StructureFromMotion_1.output}",
                 "transferLandmarks": false
+            },
+            "internalInputs": {
+                "label": "PosesToPsViews",
+                "comment": "Donne à chaque image de stéréophotométrie la pose calculée par la SfM pour sa position d'objet.",
+                "color": "#4F7566"
             }
         },
         "StructureFromMotion_1": {
             "nodeType": "StructureFromMotion",
             "version": "3.3",
             "position": [
-                0,
+                1540,
                 0
             ],
             "inputs": {
@@ -2559,13 +2610,16 @@
                     "akaze",
                     "tag16h5"
                 ]
+            },
+            "internalInputs": {
+                "color": "#3E5C76"
             }
         },
         "Texturing_1": {
             "nodeType": "Texturing",
             "version": "6.0",
             "position": [
-                0,
+                3080,
                 0
             ],
             "inputs": {
@@ -2582,6 +2636,9 @@
                 "correctEV": false,
                 "visibilityRemappingMethod": "MeshItself",
                 "subdivisionTargetRatio": 0.0
+            },
+            "internalInputs": {
+                "color": "#9A7448"
             }
         }
     }

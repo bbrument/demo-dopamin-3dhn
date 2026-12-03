@@ -130,6 +130,10 @@ archive_meshroom/
    positions de l'appareil sur les photos « toutes LED ». Si vous avez aussi des photos classiques de l'objet (dossier `MV/` à côté de `PS/`), prenez
    `nenuscanner_mv_led_getter.mgt` ou `nenuscanner_mv_lino_unips.mgt`. Pour essayer la détection de gravures
    (`mrEngravingSeg`) : `nenuscanner_lino_unips_engraving.mgt`.
+
+   Dans le graphe, chaque couleur est une partie du calcul : gris pour l'entrée et les masques, bleu pour les
+   positions de l'appareil, prune pour le mesh d'initialisation (LED-getter seulement), vert pour la
+   stéréophotométrie, ocre pour la reconstruction RNb-NeuS2 et la texture.
 3. Glissez le dossier `…_meshroom` dans la galerie d'images, à gauche.
 4. **Étape à ne pas oublier.** Cliquez sur le nœud **ImageSegmentationSam3** et écrivez dans **Prompt** ce
    qu'est l'objet, en anglais (`statue`, `vase`, `stone`…). La valeur par défaut est `statue`. Si le mot ne
