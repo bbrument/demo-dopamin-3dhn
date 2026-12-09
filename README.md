@@ -134,10 +134,18 @@ archive_meshroom/
    - `nenuscan_mv_led_getter.mgt` : si vous avez aussi des photos classiques de l'objet (dossier `MV/` à côté de
      `PS/`), elles servent à calculer les positions de l'appareil et le mesh d'initialisation ;
    - `nenuscan_lino_unips_engraving.mgt` : ajoute la détection de gravures (`mrEngravingSeg`).
+   - `nenuscan_led_getter_twosides.mgt` : pour un objet photographié sur ses deux faces, retourné sur le plateau
+     entre les deux séries. Chaque face a son `CameraInit` et ses positions de l'appareil ; les deux faces sont
+     ensuite recalées avec les seuls points de l'objet (les marqueurs, eux, ne bougent pas avec lui), puis
+     reconstruites ensemble. Les dossiers de pose des deux faces doivent porter des numéros différents (par
+     exemple `PS_01` à `PS_12`, puis `PS_13` à `PS_24`). Ce template est réglé pour la pleine résolution
+     (stéréophotométrie sans réduction, mesh RNb-NeuS2 à 1024, 25 000 itérations) et pour un os (prompt SAM 3
+     `bone`) : adaptez le prompt à votre objet.
 
    Dans le graphe, chaque couleur est une partie du calcul : gris pour l'entrée et les masques, bleu pour les
    positions de l'appareil, prune pour le mesh d'initialisation (LED-getter seulement), vert pour la
-   stéréophotométrie, ocre pour la reconstruction RNb-NeuS2 et la texture.
+   stéréophotométrie, ocre pour la reconstruction RNb-NeuS2 et la texture ; brique pour le recalage des deux faces
+   (template deux faces).
 3. Glissez le dossier `…_meshroom` dans la galerie d'images, à gauche.
 4. **Étape à ne pas oublier.** Cliquez sur le nœud **ImageSegmentationSam3** et écrivez dans **Prompt** ce
    qu'est l'objet, en anglais (`statue`, `vase`, `stone`…). La valeur par défaut est `statue`. Si le mot ne
